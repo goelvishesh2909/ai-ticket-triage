@@ -1,0 +1,20 @@
+BRIGHTLINE PACKAGING CO.
+4120 Industrial Pkwy, Columbus, OH 43219
+EIN: 12-3456789
+
+INVOICE                         Invoice #: INV-20417
+Bill To: Meridian Home Goods Inc.   Invoice Date: November 18, 2026
+         Accounts Payable           Due Date: December 18, 2026
+         Austin, TX 78701           Terms: Net 30
+                                    PO #: PO-88213
+
+QTY    DESCRIPTION                              UNIT PRICE      AMOUNT
+1,500  Corrugated shipping boxes, 18x12x12          $8.40   $12,600.00
+  300  Packing tape, 3in, case of 36                $4.50    $1,350.00
+  120  Stretch pallet wrap, 18in roll              $37.50    $4,500.00
+
+                                              Subtotal:  $18,450.00
+                                 Sales Tax (resale exempt):   $0.00
+                                              TOTAL DUE: $18,450.00
+
+Remit to: Brightline Packaging Co., ACH details on file.

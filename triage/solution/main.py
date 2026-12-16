@@ -8,7 +8,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI
 
-load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 from llm import PROMPT_VERSION, LLMUnavailable, triage_with_llm  # noqa: E402
 from schemas import Category, Priority, Sentiment, TicketIn, TriageResult  # noqa: E402
