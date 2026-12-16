@@ -16,7 +16,7 @@ solution/   <- the production-ready version (schema, validation, retries, timeou
 ## Setup (5 minutes)
 
 ```bash
-git clone <this-repo-url> && cd ai-ticket-triage
+git clone https://github.com/goelvishesh2909/ai-ticket-triage.git && cd ai-ticket-triage
 python3 -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env                                      # then paste your Gemini key into .env
