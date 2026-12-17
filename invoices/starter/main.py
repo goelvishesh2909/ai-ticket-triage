@@ -19,7 +19,7 @@ load_dotenv(ROOT.parent / ".env")
 from fake_llm import fake_generate  # noqa: E402
 
 FAKE_LLM = os.getenv("FAKE_LLM", "off")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 app = FastAPI(title="AP Invoice Extraction (starter)")
 

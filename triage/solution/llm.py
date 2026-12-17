@@ -50,7 +50,7 @@ class LLMUnavailable(Exception):
 def _settings():
     return {
         "fake": os.getenv("FAKE_LLM", "off"),
-        "model": os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        "model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         "timeout_s": float(os.getenv("LLM_TIMEOUT_SECONDS", "10")),
         "max_retries": int(os.getenv("LLM_MAX_RETRIES", "3")),
         "backoff_base": float(os.getenv("LLM_BACKOFF_BASE", "0.5")),
