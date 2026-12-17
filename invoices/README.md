@@ -82,3 +82,11 @@ cd invoices/solution && pytest -q
 ```
 
 Every test runs on the fake model, so no API key is needed.
+
+## Before / After lab
+
+```bash
+streamlit run lab.py
+```
+
+Ten invoices, four switches: structured output and validation, business checks, retries, fallback. All off is the prototype; switch them on one at a time and watch wrong payments and crashes go to zero. No API key or server needed. `python lab.py` prints every step.
