@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "vendor_name": {"type": "string"},
+    "invoice_number": {"type": "string"},
+    "invoice_date": {"type": "string", "description": "YYYY-MM-DD"},
+    "due_date": {"type": "string", "description": "YYYY-MM-DD"},
+    "po_number": {"type": "string"},
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {"description": {"type": "string"}, "amount": {"type": "number"}}
+      }
+    },
+    "subtotal": {"type": "number"},
+    "total": {"type": "number"}
+  },
+  "required": ["vendor_name", "invoice_number", "total", "line_items"]
+}

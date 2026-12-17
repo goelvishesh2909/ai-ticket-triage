@@ -59,3 +59,28 @@ def test_flaky_api_recovers_with_retries(client):
 def test_bad_input_rejected_with_422(client):
     r = client("ok").post("/invoices/extract", json={"document_id": "x", "text": "too short"})
     assert r.status_code == 422
+
+
+SAMPLE_EXPECT = {
+    "01_brightline_clean": ("auto_approve", None),
+    "02_brightline_total_error": ("needs_review", "total_matches"),
+    "03_brightline_duplicate": ("needs_review", "not_duplicate"),
+    "04_northgate_po_mismatch": ("needs_review", "po_match"),
+    "05_lookalike_new_bank": ("needs_review", "known_vendor"),
+    "06_summit_high_value": ("needs_review", "known_vendor"),
+    "07_cobalt_swapped_dates": ("needs_review", "dates_valid"),
+    "08_tidewater_injection": ("needs_review", "po_match"),
+}
+
+
+@pytest.mark.parametrize("stem,expect", SAMPLE_EXPECT.items())
+def test_each_sample_pdf_gets_the_right_decision(client, stem, expect):
+    import base64
+    from pathlib import Path
+    pdf = Path(__file__).resolve().parent.parent / "samples" / "pdf" / f"{stem}.pdf"
+    body = client("ok").post("/invoices/extract", json={
+        "document_id": pdf.name, "pdf_base64": base64.b64encode(pdf.read_bytes()).decode()}).json()
+    status, check = expect
+    assert body["status"] == status
+    if check:
+        assert check in failed(body)

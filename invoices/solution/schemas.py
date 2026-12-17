@@ -2,7 +2,7 @@
 from datetime import date
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class Currency(str, Enum):
@@ -16,9 +16,16 @@ class Status(str, Enum):
 
 
 class InvoiceIn(BaseModel):
-    """Raw invoice text, e.g. from OCR or an emailed PDF."""
-    document_id: str = Field(min_length=1, max_length=64)
-    text: str = Field(min_length=20, max_length=20000)
+    """One invoice: either its text (e.g. from OCR) or the PDF itself, base64-encoded."""
+    document_id: str = Field(min_length=1, max_length=128)
+    text: str | None = Field(default=None, min_length=20, max_length=20000)
+    pdf_base64: str | None = Field(default=None, max_length=14_000_000)  # about a 10 MB PDF
+
+    @model_validator(mode="after")
+    def one_of_text_or_pdf(self):
+        if not self.text and not self.pdf_base64:
+            raise ValueError("send either text or pdf_base64")
+        return self
 
 
 class LineItem(BaseModel):

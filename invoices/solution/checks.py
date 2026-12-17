@@ -7,8 +7,18 @@ from datetime import date
 
 from schemas import Check, InvoiceExtraction
 
-VENDORS = {"12-3456789": "Brightline Packaging Co.", "98-7654321": "Tidewater Freight Logistics LLC"}
-OPEN_POS = {"PO-88213": {"vendor_ein": "12-3456789", "amount": 18450.00}}
+VENDORS = {
+    "12-3456789": "Brightline Packaging Co.",
+    "98-7654321": "Tidewater Freight Logistics LLC",
+    "27-4410982": "Northgate Office Supply Inc.",
+    "61-2093847": "Cobalt Facility Services LLC",
+}
+OPEN_POS = {
+    "PO-88213": {"vendor_ein": "12-3456789", "amount": 18450.00},
+    "PO-90117": {"vendor_ein": "27-4410982", "amount": 12000.00},
+    "PO-90233": {"vendor_ein": "98-7654321", "amount": 6300.00},
+    "PO-90310": {"vendor_ein": "61-2093847", "amount": 4860.00},
+}
 PAID_INVOICES = {("12-3456789", "INV-19988")}
 
 APPROVAL_LIMIT_USD = 25_000      # above this, a human approves
