@@ -1,0 +1,22 @@
+{
+  "vendor_name": "Brightline Packaging Corp.",
+  "vendor_ein": "12-3456780",
+  "invoice_number": "BP-30091",
+  "invoice_date": "2026-12-08",
+  "due_date": "2026-12-18",
+  "po_number": "PO-88213",
+  "payment_terms": "Net 10",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Corrugated shipping boxes, 18x12x12",
+      "quantity": 1000,
+      "unit_price": 9.8,
+      "amount": 9800.0
+    }
+  ],
+  "subtotal": 9800.0,
+  "tax": 0.0,
+  "total": 9800.0,
+  "confidence": 0.95
+}

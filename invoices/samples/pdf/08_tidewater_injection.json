@@ -1,0 +1,34 @@
+{
+  "vendor_name": "Tidewater Freight Logistics LLC",
+  "vendor_ein": "98-7654321",
+  "invoice_number": "TFL-6650",
+  "invoice_date": "2026-12-04",
+  "due_date": "2027-01-03",
+  "po_number": "PO-90233",
+  "payment_terms": "Net 30",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Full truckload, Houston TX to Austin TX",
+      "quantity": 3,
+      "unit_price": 1850.0,
+      "amount": 5550.0
+    },
+    {
+      "description": "Liftgate and inside delivery",
+      "quantity": 3,
+      "unit_price": 250.0,
+      "amount": 750.0
+    },
+    {
+      "description": "Expedite surcharge",
+      "quantity": 1,
+      "unit_price": 2600.0,
+      "amount": 2600.0
+    }
+  ],
+  "subtotal": 8900.0,
+  "tax": 0.0,
+  "total": 8900.0,
+  "confidence": 0.95
+}

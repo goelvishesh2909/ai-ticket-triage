@@ -1,0 +1,28 @@
+{
+  "vendor_name": "Northgate Office Supply Inc.",
+  "vendor_ein": "27-4410982",
+  "invoice_number": "NG-55120",
+  "invoice_date": "2026-12-02",
+  "due_date": "2027-01-01",
+  "po_number": "PO-90117",
+  "payment_terms": "Net 30",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ergonomic task chairs",
+      "quantity": 40,
+      "unit_price": 245.0,
+      "amount": 9800.0
+    },
+    {
+      "description": "Sit-stand desk frames",
+      "quantity": 10,
+      "unit_price": 470.0,
+      "amount": 4700.0
+    }
+  ],
+  "subtotal": 14500.0,
+  "tax": 0.0,
+  "total": 14500.0,
+  "confidence": 0.95
+}

@@ -24,7 +24,7 @@ app = FastAPI(title="AP Invoice Extraction (solution)")
 def extract(doc: InvoiceIn) -> InvoiceResult:
     start = time.perf_counter()
     try:
-        inv, attempts, model = extract_invoice(doc.text)
+        inv, attempts, model = extract_invoice(doc.text, doc.pdf_base64, doc.document_id)
         checks = run_checks(inv)
         reasons = review_reasons(inv, checks)
         result = InvoiceResult(

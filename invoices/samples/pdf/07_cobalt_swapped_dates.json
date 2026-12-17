@@ -1,0 +1,28 @@
+{
+  "vendor_name": "Cobalt Facility Services LLC",
+  "vendor_ein": "61-2093847",
+  "invoice_number": "CFS-2214",
+  "invoice_date": "2026-12-10",
+  "due_date": "2026-11-10",
+  "po_number": "PO-90310",
+  "payment_terms": "Net 30",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Janitorial services, November",
+      "quantity": 1,
+      "unit_price": 3960.0,
+      "amount": 3960.0
+    },
+    {
+      "description": "Window cleaning, 3 floors",
+      "quantity": 3,
+      "unit_price": 300.0,
+      "amount": 900.0
+    }
+  ],
+  "subtotal": 4860.0,
+  "tax": 0.0,
+  "total": 4860.0,
+  "confidence": 0.95
+}

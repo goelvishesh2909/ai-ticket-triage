@@ -3,6 +3,7 @@
 Try it with FAKE_LLM=malformed / invalid / math_mismatch / rate_limit and watch what happens.
 Then fix the TODOs one by one.
 """
+import base64
 import json
 import os
 import sys
@@ -26,7 +27,8 @@ app = FastAPI(title="AP Invoice Extraction (starter)")
 
 class InvoiceIn(BaseModel):
     document_id: str
-    text: str
+    text: str | None = None          # invoice text, or...
+    pdf_base64: str | None = None    # ...the PDF itself, base64-encoded
 
 
 # TODO 1 (contract): define InvoiceExtraction and LineItem with Pydantic:
@@ -41,22 +43,29 @@ line_items (description, quantity, unit_price, amount), subtotal, tax, total.
 {text}"""
 
 
-def call_llm(prompt: str) -> str:
+def call_llm(prompt: str, pdf_base64: str | None = None, document_id: str = "") -> str:
     if FAKE_LLM != "off":
+        sample = ROOT / "samples" / "pdf" / f"{Path(document_id).stem}.json"
+        if FAKE_LLM == "ok" and sample.exists():
+            return sample.read_text()  # offline: what a perfect model would read from that sample PDF
         return fake_generate(FAKE_LLM, prompt)
 
     from google import genai
+    from google.genai import types
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    contents = prompt
+    if pdf_base64:  # Gemini reads the PDF directly
+        contents = [types.Part.from_bytes(data=base64.b64decode(pdf_base64), mime_type="application/pdf"), prompt]
     # TODO 2 (structured output): pass a config with response_mime_type="application/json"
     #         and a response_schema describing the invoice.
     # TODO 5 (fail well): add a timeout, and retry on 429 / 5xx / timeouts with backoff.
-    response = client.models.generate_content(model=MODEL, contents=prompt)
+    response = client.models.generate_content(model=MODEL, contents=contents)
     return response.text
 
 
 @app.post("/invoices/extract")
 def extract(doc: InvoiceIn):
-    raw = call_llm(PROMPT.format(text=doc.text))
+    raw = call_llm(PROMPT.format(text=doc.text or "(the attached PDF)"), doc.pdf_base64, doc.document_id)
     # TODO 3 (validate): parse with InvoiceExtraction.model_validate_json(raw), not json.loads.
     # TODO 4 (business checks): do the lines add up to the subtotal? subtotal + tax = total?
     #         Is the due date after the invoice date? Already paid? Matches the PO?
